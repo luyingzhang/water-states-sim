@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水的三態：分子運動的互動模擬</title>
+<meta name="description" content="用互動模擬觀察冰、水、水蒸氣中水分子的運動，認識熔化與沸騰需要吸熱。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#sim">跳到模擬區</a>
+<header class="top">
+  <h1>水的三態：分子運動的互動模擬</h1>
+  <p class="sub">每個圓點代表一群水分子。拖曳溫度滑桿，或按「加熱」「冷卻」，看看分子怎麼動！</p>
+</header>
+
+<main id="sim" class="layout">
+  <section class="left" aria-label="分子模擬">
+    <div class="status" role="status" aria-live="polite" aria-atomic="true">
+      <div class="state-row">
+        <span id="stateName" class="state-name">固態</span>
+        <span class="temp"><span id="tempVal">-20</span>°C</span>
+      </div>
+      <p id="stateDesc" class="state-desc">分子排列整齊，只在原地小幅震動。</p>
+      <p id="stateHint" class="state-hint" hidden></p>
+    </div>
+
+    <canvas id="sim-canvas" width="600" height="460" role="img"
+      aria-label="水分子模擬容器：圓點代表水分子，顏色越紅代表動得越快"></canvas>
+
+    <div class="legend" aria-hidden="false">
+      <span>分子速度：</span>
+      <span class="lg-slow">慢</span>
+      <span class="lg-bar" aria-hidden="true"></span>
+      <span class="lg-fast">快</span>
+    </div>
+
+    <div class="controls">
+      <label for="tempSlider" class="slider-label">溫度：<output id="sliderOut" for="tempSlider">-20°C</output></label>
+      <input id="tempSlider" type="range" min="-20" max="120" step="1" value="-20" aria-valuetext="攝氏 -20 度">
+      <div class="slider-ticks" aria-hidden="true"><span>-20°C</span><span>0°C</span><span>100°C</span><span>120°C</span></div>
+
+      <div class="btns">
+        <button id="btnHeat" type="button" class="btn heat" aria-pressed="false">🔥 加熱</button>
+        <button id="btnCool" type="button" class="btn cool" aria-pressed="false">❄️ 冷卻</button>
+        <button id="btnPause" type="button" class="btn pause" aria-pressed="false">⏸ 暫停</button>
+        <button id="btnSpeed" type="button" class="btn alt">速度：慢</button>
+        <button id="btnReset" type="button" class="btn alt">↺ 重設</button>
+      </div>
+      <p class="keys">鍵盤快捷鍵：H 加熱、C 冷卻、空白鍵或 P 暫停、R 重設。</p>
+    </div>
+  </section>
+
+  <section class="right" aria-label="加熱曲線">
+    <h2>溫度—時間折線圖</h2>
+    <canvas id="chart" width="480" height="400" role="img"
+      aria-label="溫度與時間的折線圖，加熱時在 0 度與 100 度附近會出現水平線段"></canvas>
+    <p id="chartSummary" class="chart-sum">按「加熱」開始畫出加熱曲線。</p>
+
+    <details class="help" open>
+      <summary>使用說明</summary>
+      <ol>
+        <li>按「🔥 加熱」：持續加熱，溫度會上升；再按一次停止。</li>
+        <li>按「❄️ 冷卻」：持續冷卻，溫度會下降。</li>
+        <li>按「暫停」可讓畫面靜止，方便老師講解；再按繼續。</li>
+        <li>也可以直接拖曳溫度滑桿，一下子跳到想觀察的溫度（滑到 0°C 是剛好要熔化的冰，100°C 是剛好要沸騰的水）。</li>
+        <li>注意 0°C 與 100°C：持續加熱時溫度會「停住」，因為熱量正用來讓分子分開（熔化、沸騰需要吸熱）。折線圖上會出現水平線段。</li>
+        <li>顏色：藍色＝動得慢，紅色＝動得快。</li>
+      </ol>
+      <p class="note">這是示意用的簡化模型，不是精確的物理計算。本頁不蒐集任何資料，也不需要網路。</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">MIT License · Open Ninja AI Developer</footer>
+<script src="app.js"></script>
+</body>
+</html>
